@@ -14,6 +14,10 @@ updates:
       default-days: 7
     # The version ranges in pyproject.toml are deliberate. Widen them by hand.
     versioning-strategy: lockfile-only
+    # Locked at two versions, because new ones do not support Python 3.11.
+    # Dependabot cannot update that and fails. `uv lock --upgrade` can.
+    ignore:
+      - dependency-name: numpy
     groups:
       python:
         patterns: ["*"]
