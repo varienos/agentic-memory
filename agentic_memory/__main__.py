@@ -112,7 +112,7 @@ def cmd_list(args: argparse.Namespace) -> int:
         lessons = store.list_lessons(tag=args.tag, archived=args.archived)
     for lesson in lessons:
         tags = f"  [{', '.join(lesson['tags'])}]" if lesson["tags"] else ""
-        print(f"{lesson['id']}  {lesson['updated_at'][:10]}  {lesson['title']}{tags}")
+        print(f"{lesson['id']}  {lesson['updated_at'][:10]}  {_printable(lesson['title'] + tags)}")
     return 0
 
 
@@ -155,6 +155,11 @@ def cmd_import(args: argparse.Namespace) -> int:
     return 0
 
 
+def _printable(text: str) -> str:
+    """Escape control characters: a lesson must not be able to drive the terminal."""
+    return "".join(char if char.isprintable() else ascii(char)[1:-1] for char in text)
+
+
 def _confirm(question: str) -> bool:
     try:
         return input(question).strip().lower() == "y"
@@ -166,7 +171,7 @@ def cmd_purge(args: argparse.Namespace) -> int:
     with _open_store(args) as store:
         lesson = store.lesson_get(args.id)
         if lesson["found"]:
-            _log(f"{lesson['title']} (revision {lesson['current_revision']})")
+            _log(f"{_printable(lesson['title'])} (revision {lesson['current_revision']})")
         if lesson["found"] and not args.yes and not _confirm("Erase this lesson permanently? [y/N] "):
             _log("nothing was erased")
             return 1

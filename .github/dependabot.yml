@@ -12,6 +12,8 @@ updates:
       interval: monthly
     cooldown:
       default-days: 7
+    # The version ranges in pyproject.toml are deliberate. Widen them by hand.
+    versioning-strategy: lockfile-only
     groups:
-      development:
+      python:
         patterns: ["*"]

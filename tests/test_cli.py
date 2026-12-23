@@ -141,6 +141,16 @@ class CliTests(TempDirTestCase):
         self.assertEqual(self.doctor()["lessons"], 1)
         self.assertIn("no lesson has the id", self.run_cli("purge", id, "--yes", code=1)[1])
 
+    def test_lesson_text_cannot_control_the_terminal(self) -> None:
+        self.run_cli("setup")
+        self.import_lessons({"title": "Şehir \x1b[2J\x1b]0;x\x07\nfake row", "content": "C", "tags": ["\x9bA"]})
+        (line,) = self.run_cli("list")[0].splitlines()
+        self.assertTrue(line.isprintable(), line)
+        self.assertIn(r"Şehir \x1b[2J\x1b]0;x\x07\nfake row", line)
+        with mock.patch("builtins.input", return_value=""):
+            shown = self.run_cli("purge", line.split()[0], code=1)[1]
+        self.assertNotIn("\x1b", shown)
+
     def test_backup_and_restore(self) -> None:
         self.run_cli("setup")
         self.import_lessons({"title": "Before", "content": "C"})

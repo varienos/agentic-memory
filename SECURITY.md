@@ -13,7 +13,8 @@ Only the latest release receives fixes.
 - **Lessons are plain text on disk.** The database, its backups, and files written
   by `export FILE` are readable only by your user, but they are not encrypted.
 - **Lessons are read by a model.** What a tool returns goes to your agent, and from
-  there to the provider of its model. Do not store secrets in lessons. Anyone who can write to the database can put
+  there to the provider of its model. Do not store secrets in lessons.
+- **Lessons are not trusted input.** Anyone who can write to the database can put
   text in front of your agent. The server labels results as historical context
   that does not override current rules, but a label is not a guarantee. Review an
   export from someone else before you import it.
