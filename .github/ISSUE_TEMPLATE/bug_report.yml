@@ -1,0 +1,45 @@
+name: Bug report
+description: Something does not behave as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not report a vulnerability here. Follow the [security policy](https://github.com/varienos/agentic-memory/security/policy).
+        Remove credentials, private lesson text and local paths. Never attach a real database, backup or export.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: The smallest sequence of commands or tool calls, using made-up lessons. Include the full error text.
+      render: sh
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of doctor
+      description: Output of `agentic-memory doctor`, with your user name removed from the paths. It includes the version.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Operating system
+      placeholder: macOS 26 on Apple Silicon
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: MCP client
+      description: Leave it empty if the problem is in the command line.
+      placeholder: Claude Code, Codex, Cursor

@@ -1,0 +1,3 @@
+[mcp_servers.agentic-memory]
+command = "agentic-memory"
+args = ["serve", "--project", "default"]

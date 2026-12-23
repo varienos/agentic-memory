@@ -1,0 +1,25 @@
+name: Feature request
+description: Suggest a change to the tools, search or command line
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The project stays local and small: one SQLite file per project, few tools, and no permanent deletion by a model.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation, not only the solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you change?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What have you tried instead?
